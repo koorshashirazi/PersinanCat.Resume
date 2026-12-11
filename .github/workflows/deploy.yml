@@ -1,0 +1,105 @@
+# Build نسخه‌ی Publish و انتشار آن در ریپوی koorshashirazi/MyResume
+# (GitHub Pages سایت https://koorshashirazi.github.io/MyResume/ از آن ریپو سرو می‌شود).
+#
+# پیش‌نیاز یک‌باره:
+#   1. ssh-keygen -t ed25519 -C "deploy MyResume" -f myresume_deploy -N ""
+#   2. در MyResume → Settings → Deploy keys: محتوای myresume_deploy.pub با تیک "Allow write access"
+#   3. در این ریپو → Settings → Secrets → Actions: MYRESUME_DEPLOY_KEY = محتوای myresume_deploy
+name: Build & deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-myresume
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish (base href = /MyResume/)
+        run: dotnet publish PersianCat.Resume/PersianCat.Resume.csproj -c Release -o publish -p:SiteBasePath=/MyResume/
+
+      - name: Verify output
+        run: |
+          set -e
+          grep -q '<base href="/MyResume/" />' publish/wwwroot/index.html
+          grep -q '<base href="/MyResume/" />' publish/wwwroot/404.html
+          test -f publish/wwwroot/.nojekyll
+          test -f publish/wwwroot/service-worker-assets.js
+          test ! -f publish/wwwroot/CNAME
+
+      - name: Report published size
+        run: |
+          {
+            echo "### Published size"
+            echo "| | Size |"
+            echo "|---|---|"
+            echo "| Raw files (served by GitHub Pages) | $(find publish/wwwroot -type f ! -name '*.br' ! -name '*.gz' -print0 | du -ch --files0-from=- | tail -1 | cut -f1) |"
+            echo "| _framework, brotli | $(find publish/wwwroot/_framework -name '*.br' -print0 | du -ch --files0-from=- | tail -1 | cut -f1) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: publish/wwwroot
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - name: Checkout MyResume
+        uses: actions/checkout@v4
+        with:
+          repository: koorshashirazi/MyResume
+          ref: main
+          ssh-key: ${{ secrets.MYRESUME_DEPLOY_KEY }}
+          path: target
+
+      - name: Sync files
+        # .github و تنظیمات git ریپوی مقصد حفظ می‌شوند؛ فایل‌های .br/.gz روی Pages استفاده نمی‌شوند
+        run: |
+          rsync -a --delete \
+            --exclude '.git' --exclude '.github' --exclude '.gitattributes' --exclude '.gitignore' \
+            --exclude '*.br' --exclude '*.gz' \
+            site/ target/
+
+      - name: Commit & push
+        working-directory: target
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+            exit 0
+          fi
+          git commit -m "Deploy ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push origin main
