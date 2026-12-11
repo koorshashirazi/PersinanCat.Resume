@@ -9,9 +9,9 @@ public static class TestHelpers
         public const string NavbarNav = ".navbar-nav";
         public const string NavbarToggler = ".navbar-toggler";
         public const string ContainerFluid = ".container-fluid";
-        public const string ScrollToTop = ".scroll-to-top";
-        public const string ProgressBar = ".progress-bar";
-        public const string AosElement = "[data-aos]";
+        public const string ScrollToTop = "[data-testid='scroll-to-top']";
+        public const string ProgressBar = "[role=progressbar]";
+        public const string AosElement = ".reveal";
         public const string ToastBody = ".toast-body";
         public const string ValidationMessage = ".validation-message";
         public const string LanguageDropdown = "[data-testid='language-dropdown']";
@@ -37,7 +37,7 @@ public static class TestHelpers
 
     public static class Messages
     {
-        public const string SuccessMessage = "Your message has been sent. Thank you!";
+        public const string SuccessMessage = "Your email app has been opened with the message. Thank you!";
         public const string ValidationErrorMessage = "Please fill in all required fields correctly";
     }
 
@@ -47,7 +47,7 @@ public static class TestHelpers
         {
             { "https://github.com/koorshashirazi", "GitHub" },
             { "https://www.linkedin.com/in/koorsha-shirazi/", "LinkedIn" },
-            { "https://www.xing.com/profile/Javad_Bagheri01657/web_profiles?expandNeffi=true", "Xing" }
+            { "https://www.xing.com/profile/Javad_Bagheri01657", "Xing" }
         };
     }
 

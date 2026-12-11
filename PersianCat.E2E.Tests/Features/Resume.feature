@@ -3,7 +3,7 @@ Feature: Resume Page E2E Tests
 @all
 Scenario: Page Load and Initial Display
     Given the resume page is open
-    Then the page title should be "PersianCat"
+    Then the page title should be "Javad Bagheri · Senior .NET Developer"
     And the header should be visible
     And the footer should be visible
 
@@ -79,7 +79,7 @@ Scenario: Scroll Navigation
     Then the page should scroll to the top
 
 @all
-Scenario: Animation and AOS Testing
+Scenario: Animation and Reveal Testing
     Given the resume page is open
     When I scroll to the skills section
     Then the skill bars should animate

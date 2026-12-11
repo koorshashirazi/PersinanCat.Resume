@@ -92,7 +92,7 @@ public class ResumeStepDefinitions
         var nameText = _translationService.GetTranslation(_currentLanguage, "AuthorName");
         await Assertions.Expect(_page.GetByTestId("intro-title")).ToContainTextAsync(nameText);
 
-        var skillsHeading = _translationService.GetTranslation(_currentLanguage, "MySkills");
+        var skillsHeading = _translationService.GetTranslation(_currentLanguage, "Skills");
         await Assertions.Expect(_page.GetByRole(AriaRole.Heading, new() { Name = skillsHeading })).ToBeVisibleAsync();
 
         var contactHeading = _translationService.GetTranslation(_currentLanguage, "GetInTouch");
@@ -111,7 +111,7 @@ public class ResumeStepDefinitions
 
         foreach (var (url, name) in socialLinks)
         {
-            var link = _page.Locator($".social-nav a[title='{name}']").First;
+            var link = _page.Locator($".social a[title='{name}']").First;
             await Assertions.Expect(link).ToHaveAttributeAsync("href", url);
         }
     }
@@ -157,14 +157,15 @@ public class ResumeStepDefinitions
     [Then(@"the page should have a (.*) theme")]
     public async Task ThenThePageShouldHaveATheme(string theme)
     {
-        var body = _page.Locator("body");
-        await Assertions.Expect(body).ToHaveClassAsync(new Regex(theme));
+        // تم روی <html data-theme> اعمال می‌شود
+        await Assertions.Expect(_page.Locator("html")).ToHaveAttributeAsync("data-theme", theme);
     }
 
     [When(@"I fill out the contact form with valid data")]
     public async Task WhenIFillOutTheContactFormWithValidData()
     {
         await _page.GetByTestId("contact-name").FillAsync("Test User");
+        await _page.GetByTestId("contact-email").FillAsync("test.user@example.com");
         await _page.GetByTestId("contact-subject").FillAsync("Job Offer: Senior .NET Developer Position");
         await _page.GetByTestId("contact-message").FillAsync("This is a test message with more than 10 characters.");
     }
@@ -181,7 +182,7 @@ public class ResumeStepDefinitions
         // Wait for toast notification to appear
         await _page.WaitForSelectorAsync("[data-testid='toast-message']", new() { Timeout = 10000 });
         var successMessage = _page.GetByTestId("toast-message");
-        await Assertions.Expect(successMessage).ToContainTextAsync("Your message has been sent. Thank you!");
+        await Assertions.Expect(successMessage).ToContainTextAsync("Your email app has been opened");
     }
 
     [When(@"I fill out the contact form with invalid data")]
@@ -262,13 +263,13 @@ public class ResumeStepDefinitions
     [Then(@"the skill bars should animate")]
     public async Task ThenTheSkillBarsShouldAnimate()
     {
-        await Assertions.Expect(_page.Locator(".progress-bar").First).ToBeVisibleAsync();
+        await Assertions.Expect(_page.Locator("[role=progressbar]").First).ToBeVisibleAsync();
     }
 
     [Then(@"the AOS animations should trigger")]
     public async Task ThenTheAOSAnimationsShouldTrigger()
     {
-        await Assertions.Expect(_page.Locator("[data-aos]").First).ToBeVisibleAsync();
+        await Assertions.Expect(_page.Locator(".reveal.is-visible").First).ToBeVisibleAsync();
     }
 
     [Then(@"the page should load within 3 seconds")]
@@ -319,7 +320,7 @@ public class ResumeStepDefinitions
     [Then(@"the theme should change consistently")]
     public async Task ThenTheThemeShouldChangeConsistently()
     {
-        await Assertions.Expect(_page.Locator("body")).ToHaveClassAsync(new Regex("(light|dark)"));
+        await Assertions.Expect(_page.Locator("html")).ToHaveAttributeAsync("data-theme", new Regex("^(light|dark)$"));
     }
 
     [Then(@"the theme preference should be saved")]
@@ -396,13 +397,13 @@ public class ResumeStepDefinitions
     [Then(@"all skill categories should be visible")]
     public async Task ThenAllSkillCategoriesShouldBeVisible()
     {
-        await Assertions.Expect(_page.Locator("#skills .progress").First).ToBeVisibleAsync();
+        await Assertions.Expect(_page.Locator("#skills .track").First).ToBeVisibleAsync();
     }
 
     [Then(@"the skill percentages should be displayed correctly")]
     public async Task ThenTheSkillPercentagesShouldBeDisplayedCorrectly()
     {
-        await Assertions.Expect(_page.Locator(".progress-bar").First).ToBeVisibleAsync();
+        await Assertions.Expect(_page.Locator("[role=progressbar]").First).ToBeVisibleAsync();
     }
 
     [When(@"I navigate to the experience section")]

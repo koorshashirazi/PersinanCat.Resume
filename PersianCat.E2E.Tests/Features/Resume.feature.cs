@@ -96,7 +96,7 @@ this.ScenarioInitialize(scenarioInfo);
     await testRunner.GivenAsync("the resume page is open", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 6
-    await testRunner.ThenAsync("the page title should be \"PersianCat\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+    await testRunner.ThenAsync("the page title should be \"Javad Bagheri · Senior .NET Developer\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
 #line 7
     await testRunner.AndAsync("the header should be visible", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
@@ -415,14 +415,14 @@ this.ScenarioInitialize(scenarioInfo);
         }
         
         [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Animation and AOS Testing")]
+        [NUnit.Framework.DescriptionAttribute("Animation and Reveal Testing")]
         [NUnit.Framework.CategoryAttribute("all")]
-        public async System.Threading.Tasks.Task AnimationAndAOSTesting()
+        public async System.Threading.Tasks.Task AnimationAndRevealTesting()
         {
             string[] tagsOfScenario = new string[] {
                     "all"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Animation and AOS Testing", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Animation and Reveal Testing", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 82
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
