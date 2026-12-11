@@ -16,7 +16,10 @@ class Build : NukeBuild
 
     [Solution] readonly Solution Solution;
 
-    [Parameter("Commit message")] readonly string CommitMessage = "build: Fix contact form";
+    [Parameter("Commit message")] readonly string CommitMessage = "build: publish";
+
+    [Parameter("Base path of the site on GitHub Pages - Default is '/MyResume/'")]
+    readonly string SiteBasePath = "/MyResume/";
 
     AbsolutePath SourceDirectory => RootDirectory;
     AbsolutePath TestsDirectory => RootDirectory / "tests";
@@ -74,6 +77,7 @@ class Build : NukeBuild
             DotNetPublish(s => s
                 .SetProject(Solution.GetProject("PersianCat.Resume"))
                 .SetConfiguration(Configuration)
+                .SetProperty("SiteBasePath", SiteBasePath)
                 .SetOutput(OutputDirectory));
         });
 

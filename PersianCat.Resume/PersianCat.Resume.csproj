@@ -1,28 +1,59 @@
 <Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <!--        <RunAOTCompilation>true</RunAOTCompilation>-->
-        <!--        <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>-->
-<!--        <BlazorEnableTimeZoneSupport>false</BlazorEnableTimeZoneSupport>-->
-<!--        <BlazorWebAssemblyPreserveCollationData>false</BlazorWebAssemblyPreserveCollationData>-->
-<!--        <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>-->
-        <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
-
-        <CompressionEnabled>true</CompressionEnabled>
-        <PublishTrimmed>true</PublishTrimmed>
-        <BlazorLinkOnBuild>true</BlazorLinkOnBuild>
         <LangVersion>latest</LangVersion>
+
+        <!-- فقط دیتای Globalization سه زبان پشتیبانی‌شده لازم است؛ Hybrid/Full حجم را بالا می‌برد -->
+        <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+        <InvariantGlobalization>false</InvariantGlobalization>
+
+        <!-- Trimming در Publish؛ AOT عمدا خاموش است چون حجم دانلود را برای یک صفحه‌ی ایستا چند برابر می‌کند -->
+        <PublishTrimmed>true</PublishTrimmed>
+        <CompressionEnabled>true</CompressionEnabled>
+
+        <!-- PWA: لیست Assetها برای Service Worker در زمان Publish تولید می‌شود -->
+        <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
+
+        <!--
+            مسیر پایه‌ی سایت روی GitHub Pages. در Publish مقدار <base href> در index.html و 404.html
+            با این مقدار جایگزین می‌شود. برای اجرا روی ریشه: dotnet publish -p:SiteBasePath=/
+        -->
+        <SiteBasePath Condition="'$(SiteBasePath)' == ''">/MyResume/</SiteBasePath>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.1" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="9.0.1" PrivateAssets="all" />
-        <PackageReference Include="Microsoft.Extensions.Localization" Version="9.0.6" />
-        <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.2.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.16" />
     </ItemGroup>
+
+    <ItemGroup>
+        <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
+    </ItemGroup>
+
+    <!-- فایل‌هایی که نباید منتشر شوند -->
+    <ItemGroup>
+        <Content Update="wwwroot\README.md;wwwroot\LICENSE;wwwroot\defaultsite.html" CopyToPublishDirectory="Never" />
+    </ItemGroup>
+
+    <!--
+        بعد از Publish: base href را تنظیم می‌کند و نسخه‌های فشرده‌ی قدیمی index/404 را حذف می‌کند
+        (GitHub Pages فایل‌های .br/.gz را سرو نمی‌کند، پس نسخه‌ی خام معتبر است).
+    -->
+    <Target Name="SetGitHubPagesBasePath" AfterTargets="Publish">
+        <PropertyGroup>
+            <_PagesRoot>$(PublishDir)wwwroot/</_PagesRoot>
+        </PropertyGroup>
+        <ItemGroup>
+            <_PagesHtml Include="$(_PagesRoot)index.html;$(_PagesRoot)404.html" />
+        </ItemGroup>
+        <WriteLinesToFile File="%(_PagesHtml.Identity)" Lines="$([MSBuild]::Escape($([System.IO.File]::ReadAllText('%(_PagesHtml.Identity)').Replace('&lt;base href=&quot;/&quot; /&gt;', '&lt;base href=&quot;$(SiteBasePath)&quot; /&gt;'))))" Overwrite="true" Encoding="UTF-8" />
+        <Delete Files="$(_PagesRoot)index.html.br;$(_PagesRoot)index.html.gz;$(_PagesRoot)404.html.br;$(_PagesRoot)404.html.gz" />
+        <Touch Files="$(_PagesRoot).nojekyll" AlwaysCreate="true" />
+        <Message Importance="high" Text="GitHub Pages base href = $(SiteBasePath)" />
+    </Target>
 
 </Project>

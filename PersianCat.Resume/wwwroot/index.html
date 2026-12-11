@@ -1,130 +1,107 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" dir="ltr" data-theme="dark">
 
 <head>
+    <meta charset="utf-8" />
+    <!-- مقدار base در Publish به /MyResume/ تغییر می‌کند (Target: SetGitHubPagesBasePath) -->
     <base href="/" />
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Persian Cat</title>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Roboto&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&display=swap" media="print"
-        onload="this.media='all'" />
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&display=swap" />
-    </noscript>
-    <link href="./css/font-awesome/css/all.min.css?ver=1.2.0" rel="stylesheet">
-    <link href="./css/bootstrap-icons/bootstrap-icons.css?ver=1.2.0" rel="stylesheet">
-    <link href="./css/bootstrap.min.css?ver=1.2.0" rel="stylesheet">
-    <link href="./css/blazor.css?ver=1.2.0" rel="stylesheet">
-    <link href="./css/main.css?ver=1.2.0" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Javad Bagheri · Senior .NET Developer</title>
+    <meta name="description" content="Javad Bagheri — Senior .NET Developer in Stuttgart. ASP.NET Core, Azure, microservices, clean architecture." />
+    <meta name="author" content="Javad Bagheri" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1E4WT8H1B"></script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Javad Bagheri · Senior .NET Developer" />
+    <meta property="og:description" content="Resume of Javad Bagheri: .NET, ASP.NET Core, Azure and clean architecture." />
+    <meta property="og:url" content="https://koorshashirazi.github.io/MyResume/" />
+    <meta property="og:image" content="https://koorshashirazi.github.io/MyResume/icon-512.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
+
+    <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!--
+        جلوگیری از Flash تم و جهت: قبل از اولین رندر، تم و زبان ذخیره‌شده را روی <html> می‌گذارد.
+        منطق کامل در js/site.js است؛ اینجا فقط حداقل لازم برای اولین Paint.
+    -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
+        (function () {
             try {
-                dataLayer.push(arguments);
-            }
-            catch (e) {
-
-            }
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-D1E4WT8H1B');
+                var d = document.documentElement;
+                var q = new URLSearchParams(location.search);
+                var t = q.get('t') || localStorage.getItem('theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                d.dataset.theme = t;
+                var l = q.get('l') || localStorage.getItem('language') || '';
+                if (l === 'fa-IR' || l === 'de-DE' || l === 'en-US') {
+                    d.lang = l;
+                    d.dir = l === 'fa-IR' ? 'rtl' : 'ltr';
+                }
+            } catch (e) { /* localStorage در حالت خصوصی ممکن است در دسترس نباشد */ }
+        })();
     </script>
 
+    <!--
+        بازیابی مسیر SPA که 404.html به‌صورت ?p=... فرستاده است (GitHub Pages).
+    -->
+    <script>
+        (function () {
+            var q = new URLSearchParams(location.search);
+            var p = q.get('p');
+            if (p !== null) {
+                q.delete('p');
+                var rest = q.toString();
+                var base = document.querySelector('base').getAttribute('href');
+                history.replaceState(null, '', base + p.replace(/^\//, '') + (rest ? (p.indexOf('?') >= 0 ? '&' : '?') + rest : '') + location.hash);
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="PersianCat.Resume.styles.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
 </head>
 
-<body id="top">
-
+<body>
     <div id="app">
-        <div id="glass-loader">
-            <div class="glass-loader-box">
-                <img class="glass-loader-logo" src="images/logo.png" alt="Logo" />
-                <svg class="glass-loader-circle" viewBox="0 0 100 100">
-                    <circle class="bg" r="40" cx="50" cy="50" />
-                    <circle class="fg" r="40" cx="50" cy="50" />
-                </svg>
-                <div class="glass-loader-text" id="glass_loader_text_id">Loading...</div>
-            </div>
+        <!-- صفحه‌ی بارگذاری؛ قبل از بالا آمدن Blazor فقط با CSS نمایش داده می‌شود -->
+        <div class="boot" role="status" aria-live="polite">
+            <img class="boot-logo" src="images/logo.webp" width="56" height="56" alt="" />
+            <div class="boot-bar"><span></span></div>
+            <noscript>This resume needs JavaScript enabled.</noscript>
         </div>
-
     </div>
 
-    <div id="blazor-error-ui">
-        An unhandled error has occurred.
-        <a href="." class="reload">Reload</a>
-        <span class="dismiss">🗙</span>
+    <div id="blazor-error-ui" role="alert">
+        <span data-i18n="error">An unexpected error occurred.</span>
+        <a href="" class="reload">Reload</a>
+        <button type="button" class="dismiss" aria-label="Dismiss">✕</button>
     </div>
 
-    <script src="./_framework/blazor.webassembly.js"></script>
-    <script src="./js/imagesloaded.pkgd.min.js"></script>
-    <script src="./js/masonry.pkgd.min.js"></script>
-    <script src="./js/BigPicture.min.js"></script>
-    <script src="./js/purecounter.min.js"></script>
-    <script src="./js/bootstrap.bundle.min.js"></script>
-    <script src="./js/aos.min.js"></script>
-    <script src="./js/skills-animation.js"></script>
-    <script src="./js/experience-animation.js"></script>
-    <script src="./js/urlMonitor.js"></script>
-    <script src="./js/main.js"></script>
-
-    <script id="scripts_area"></script>
-
-    <script defer>
-        let lastInsertedScript = null;
-
-        function loadScript(src, callback) {
-
-            let newScript = document.createElement("script");
-            newScript.src = src;
-            newScript.async = false;
-
-            if (callback) {
-                newScript.onload = callback;
-            }
-
-            var scripts_area = document.getElementById("scripts_area");
-
-            if (lastInsertedScript) {
-                lastInsertedScript.parentNode.insertBefore(newScript, lastInsertedScript.nextSibling);
-            } else {
-
-                scripts_area.insertAdjacentElement('afterend', newScript);
-            }
-
-            lastInsertedScript = newScript;
+    <script src="js/site.js"></script>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script>
+        // ثبت Service Worker فقط در Publish معنی دارد؛ نسخه‌ی Development فقط از شبکه می‌خواند.
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' }).catch(function () { });
+            });
         }
-
-        document.addEventListener("DOMContentLoaded", function () {
-
-            const loaderLanguageResources = {
-                'en-US': 'Loading...',
-                'fa-IR': 'بارگذاری...',
-                'de-DE': 'wird geladen...'
-            };
-
-            const scripts = [];
-
-            for (const scriptPath of scripts) {
-                loadScript(scriptPath);
-            }
-
-            window.blazorInterop.initialize();
-
-            const language = localStorage.getItem('language') || 'en-US';
-            document.getElementById("glass_loader_text_id").innerText = loaderLanguageResources[language];
-
-        });
-
     </script>
-
 </body>
 
 </html>
