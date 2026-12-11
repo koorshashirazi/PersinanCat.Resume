@@ -1,0 +1,52 @@
+/*
+ * خروجی چاپ / PDF رزومه.
+ * رنگ‌ها سیاه روی سفید، عناصر تعاملی پنهان، کارت‌ها بدون شکستن بین صفحات.
+ */
+
+@page { size: A4; margin: 14mm 12mm; }
+
+:root, [data-theme="light"], [data-theme="dark"] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #f5f6f7;
+    --text: #111;
+    --text-2: #222;
+    --muted: #444;
+    --soft: #555;
+    --line: #d4d7dc;
+    --line-strong: #c2c6cc;
+    --accent: #3f6212;
+    --accent-fill: #3f6212;
+    --accent-soft: #f1f5ea;
+    --track: #e5e7eb;
+    --must-text: #3f6212;
+    --good-text: #1d4ed8;
+    --optional-text: #92400e;
+    --space-section: 18px;
+}
+
+html { scroll-behavior: auto; }
+body { background: #fff !important; color: #111; font-size: 10.5pt; line-height: 1.5; }
+
+/* عناصری که در کاغذ معنا ندارند */
+.skip-link, .site-header, .no-print, .contact-form, .toast-region, .back-top,
+.hero-actions, .menu-toggle, #blazor-error-ui, .boot { display: none !important; }
+
+.wrap { width: 100% !important; max-width: none !important; }
+.section { padding-block: 14px !important; border-top: 1px solid #d4d7dc; }
+.reveal { opacity: 1 !important; transform: none !important; }
+
+.card, .spec-card, .timeline-card, .road-domain, .road-item, .profile-card, .about-note, .plan-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+h1, h2, h3 { break-after: avoid; }
+h1 { font-size: 30pt !important; }
+
+/* نمایش آدرس لینک‌های خارجی */
+a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; word-break: break-all; }
+.social a[href^="http"]::after { content: ""; }
+
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

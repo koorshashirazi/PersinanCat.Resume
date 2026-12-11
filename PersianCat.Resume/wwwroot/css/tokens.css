@@ -1,0 +1,122 @@
+/*
+ * Design tokens — تنها منبع رنگ، فاصله، شعاع و سایه.
+ * تم تاریک پیش‌فرض است؛ تم روشن با [data-theme="light"] روی <html> فعال می‌شود.
+ * کنتراست متن‌ها در هر دو تم حداقل WCAG AA (۴٫۵:۱) است.
+ */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/inter-latin-var.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/vazirmatn-arabic-var.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+:root {
+    /* تایپوگرافی */
+    --font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-fa: "Vazirmatn", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    /* اندازه و فاصله */
+    --max: 1160px;
+    --gutter: 24px;
+    --header-h: 72px;
+    --radius-sm: 12px;
+    --radius: 16px;
+    --radius-lg: 20px;
+    --space-section: 88px;
+
+    /* حرکت */
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --dur: .2s;
+
+    /* رنگ‌های اولویت (ثابت در هر دو تم، به‌عنوان پس‌زمینه با متن تیره) */
+    --must: #a3e635;
+    --good: #60a5fa;
+    --optional: #fbbf24;
+    --must-ink: #1a2b06;
+    --good-ink: #0b1d36;
+    --optional-ink: #3a2603;
+
+    /* ---------- تم تاریک (پیش‌فرض) ---------- */
+    --bg: #101318;
+    --surface: #171b22;
+    --surface-2: #1d222b;
+    --line: rgba(255, 255, 255, .09);
+    --line-strong: rgba(255, 255, 255, .16);
+    --text: #f1f2f5;
+    --text-2: #c5cbd3;
+    --muted: #a2a9b6;
+    --soft: #8a93a1;
+    --accent: #b9f278;          /* رنگ متن/لینک تاکیدی */
+    --accent-2: #d6ffa4;
+    --accent-fill: #b9f278;     /* پس‌زمینه‌ی دکمه‌ی اصلی */
+    --on-accent: #13170f;
+    --accent-soft: rgba(185, 242, 120, .10);
+    --purple: #b9a6ff;
+    --purple-soft: rgba(185, 166, 255, .10);
+    --must-text: #a3e635;
+    --good-text: #60a5fa;
+    --optional-text: #fbbf24;
+    --track: #2b3039;
+    --field-bg: #11151b;
+    --header-bg: rgba(16, 19, 24, .82);
+    --shadow: 0 20px 70px rgba(0, 0, 0, .24);
+    --shadow-sm: 0 8px 22px rgba(0, 0, 0, .18);
+    --success: #86efac;
+    --danger: #fca5a5;
+    --info: #93c5fd;
+    --warning: #fcd34d;
+    color-scheme: dark;
+}
+
+/* ---------- تم روشن ---------- */
+[data-theme="light"] {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef0f3;
+    --line: rgba(16, 19, 24, .10);
+    --line-strong: rgba(16, 19, 24, .18);
+    --text: #14171c;
+    --text-2: #2f3641;
+    --muted: #4b5563;           /* ۷٫۵:۱ روی سفید */
+    --soft: #5f6875;            /* ۵٫۷:۱ روی سفید */
+    --accent: #3f6212;          /* ۷٫۸:۱ روی سفید */
+    --accent-2: #365314;
+    --accent-fill: #4d7c0f;     /* ۵٫۲:۱ با متن سفید */
+    --on-accent: #ffffff;
+    --accent-soft: rgba(77, 124, 15, .09);
+    --purple: #5b45c9;
+    --purple-soft: rgba(91, 69, 201, .09);
+    --must-text: #3f6212;
+    --good-text: #1d4ed8;
+    --optional-text: #92400e;
+    --track: #e3e6eb;
+    --field-bg: #f9fafb;
+    --header-bg: rgba(246, 247, 249, .84);
+    --shadow: 0 20px 60px rgba(16, 19, 24, .10);
+    --shadow-sm: 0 8px 22px rgba(16, 19, 24, .08);
+    --success: #166534;
+    --danger: #b91c1c;
+    --info: #1d4ed8;
+    --warning: #92400e;
+    color-scheme: light;
+}
+
+@media (max-width: 700px) {
+    :root {
+        --gutter: 17px;
+        --header-h: 64px;
+        --space-section: 64px;
+    }
+}

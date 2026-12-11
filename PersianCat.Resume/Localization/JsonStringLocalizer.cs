@@ -1,32 +1,27 @@
 using System.Globalization;
-using System.Text.Json;
+using System.Net.Http.Json;
 using Microsoft.Extensions.Localization;
+using PersianCat.Resume.Models;
 
 namespace PersianCat.Resume.Localization;
 
-public class JsonStringLocalizer : IStringLocalizer
+/// <summary>
+/// Localizer مبتنی بر JSON: رشته‌های هر زبان از wwwroot/Resources/{culture}.json خوانده می‌شوند.
+/// اگر کلیدی پیدا نشود، خود کلید برگردانده می‌شود تا کمبود ترجمه در UI دیده شود.
+/// </summary>
+public sealed class JsonStringLocalizer(HttpClient httpClient, ILogger<JsonStringLocalizer> logger) : IStringLocalizer
 {
-    private readonly HttpClient _httpClient;
+    private readonly Dictionary<string, Dictionary<string, string>> _cache = new(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, string> _current = [];
 
-    private readonly JsonSerializerOptions _serializerOptions = new()
-    {
-        PropertyNameCaseInsensitive = true
-    };
-
-    private Dictionary<string, string> _resourceData = [];
-
-    public JsonStringLocalizer(HttpClient httpClient)
-    {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        _httpClient = httpClient;
-    }
+    public bool IsLoaded => _current.Count > 0;
 
     public LocalizedString this[string name]
     {
         get
         {
-            var value = GetString(name);
-            return new LocalizedString(name, value, string.IsNullOrEmpty(value));
+            var found = _current.TryGetValue(name, out var value);
+            return new LocalizedString(name, found ? value! : name, resourceNotFound: !found);
         }
     }
 
@@ -34,43 +29,34 @@ public class JsonStringLocalizer : IStringLocalizer
     {
         get
         {
-            var actualValue = this[name];
-            return !actualValue.ResourceNotFound
-                ? new LocalizedString(name, string.Format(actualValue.Value, arguments), false)
-                : actualValue;
+            var value = this[name];
+            return value.ResourceNotFound
+                ? value
+                : new LocalizedString(name, string.Format(CultureInfo.CurrentCulture, value.Value, arguments), false);
         }
     }
 
-    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures)
-    {
-        return _resourceData.Select(x => new LocalizedString(x.Key, x.Value, false));
-    }
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) =>
+        _current.Select(x => new LocalizedString(x.Key, x.Value, false));
 
-    private string GetString(string key)
+    /// <summary>رشته‌های یک زبان را (با Cache) بارگذاری و فعال می‌کند.</summary>
+    public async Task LoadAsync(string culture)
     {
-        return _resourceData.GetValueOrDefault(key, key);
-    }
-
-    public void ClearResourceData()
-    {
-        _resourceData.Clear();
-    }
-
-    public async Task LoadResourceData()
-    {
-        if (_resourceData.Count > 0) return; // Data already loaded
-
-        var culture = CultureInfo.CurrentCulture;
-        var filePath = Path.Combine("Resources", $"{culture.Name}.json");
-        try
+        if (!_cache.TryGetValue(culture, out var data))
         {
-            var json = await _httpClient.GetStringAsync(filePath);
-            _resourceData = JsonSerializer.Deserialize<Dictionary<string, string>>(json, _serializerOptions) ?? [];
+            try
+            {
+                data = await httpClient.GetFromJsonAsync($"Resources/{culture}.json",
+                    ResumeJsonContext.Default.DictionaryStringString) ?? [];
+                _cache[culture] = data;
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Loading resources for {Culture} failed", culture);
+                data = [];
+            }
         }
-        catch
-        {
-            // Log or handle the error appropriately
-            _resourceData = new Dictionary<string, string>(); // Initialize empty to prevent repeated attempts
-        }
+
+        _current = data;
     }
 }

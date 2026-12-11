@@ -1,0 +1,35 @@
+@inject BrowserInterop Browser
+@inject ResumeDataService Data
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <div>
+            <div class="footer-brand">@L["AuthorName"]</div>
+            <p>@L["Copyright", CultureFormat.Number(DateTime.Now.Year), L["AuthorName"]]</p>
+        </div>
+
+        @if (_profile is not null)
+        {
+            <SocialLinks Links="_profile.Social" />
+        }
+
+        <div class="footer-actions no-print">
+            <button type="button" class="btn btn-quiet" @onclick="PrintAsync">
+                <Icon Name="printer" Size="16" />@L["PrintResume"]
+            </button>
+            <button type="button" class="btn btn-quiet back-top" data-testid="scroll-to-top" @onclick="ScrollTopAsync">
+                <Icon Name="arrow-up" Size="16" />@L["BackToTop"]
+            </button>
+        </div>
+    </div>
+</footer>
+
+@code {
+    private Profile? _profile;
+
+    protected override async Task OnInitializedAsync() => _profile = (await Data.GetAsync())?.Profile;
+
+    private async Task PrintAsync() => await Browser.PrintAsync();
+
+    private async Task ScrollTopAsync() => await Browser.ScrollToTopAsync();
+}

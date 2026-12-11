@@ -1,0 +1,60 @@
+@* Experience: ترتیب زمانی مهم‌ترین بُعد است، پس Timeline عمودی با کارت *@
+<section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="wrap">
+        <SectionHeader HeadingId="experience-title" Kicker="@L["ExperienceKicker"]" Title="@L["Experience"]"
+                       Description="@L["ExperienceDescription"]" />
+
+        <div class="experience-layout">
+            <Timeline Label="@L["Experience"]">
+                @foreach (var item in Items)
+                {
+                    <TimelineItem Icon="@(item.Kind == ExperienceKind.Education ? "graduation" : "briefcase")">
+                        <article class="timeline-card">
+                            <header>
+                                <span class="label">@L[item.Label]</span>
+                                @if (!string.IsNullOrWhiteSpace(item.Period))
+                                {
+                                    <span class="period">@CultureFormat.Digits(item.Period)</span>
+                                }
+                            </header>
+                            <h3>@L[item.Title]</h3>
+                            <p class="sub">
+                                @if (!string.IsNullOrWhiteSpace(item.Company))
+                                {
+                                    <strong>@item.Company</strong><span aria-hidden="true"> · </span>
+                                }
+                                @L[item.Subtitle]
+                            </p>
+                            <ul class="points">
+                                @foreach (var point in item.Points)
+                                {
+                                    <li>@L[point]</li>
+                                }
+                            </ul>
+                            @if (item.Technologies.Count > 0)
+                            {
+                                <ul class="tech" aria-label="@L["Technologies"]">
+                                    @foreach (var tech in item.Technologies)
+                                    {
+                                        <li class="chip" dir="ltr">@tech</li>
+                                    }
+                                </ul>
+                            }
+                        </article>
+                    </TimelineItem>
+                }
+            </Timeline>
+
+            <aside class="now reveal">
+                <span class="kicker">@L["Today"]</span>
+                <p><strong>@L["TodayTitle"]</strong></p>
+                <span class="kicker">@L["AlwaysLearning"]</span>
+                <p>@L["AlwaysLearningText"]</p>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<ExperienceItem> Items { get; set; } = [];
+}

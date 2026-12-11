@@ -1,0 +1,9 @@
+@* خط زمانی عمودی؛ آیتم‌ها با TimelineItem اضافه می‌شوند *@
+<ol class="timeline" aria-label="@Label">
+    @ChildContent
+</ol>
+
+@code {
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -1,84 +1,76 @@
 using System.Globalization;
-using Blazored.LocalStorage;
 using PersianCat.Resume.Localization;
 
 namespace PersianCat.Resume.Services;
 
-public sealed class LanguageService
+public sealed record SupportedLanguage(string Culture, string NativeName, string ShortName, bool IsRtl);
+
+/// <summary>
+/// مدیریت زبان: انتخاب اولیه (query ?l=، localStorage، زبان مرورگر)، ذخیره و تغییر بدون Reload.
+/// </summary>
+public sealed class LanguageService(BrowserInterop browser, JsonStringLocalizer localizer)
 {
-    public event Action? OnChange;
-    public bool IsInitialized { get; private set; }
+    public const string DefaultCulture = "en-US";
 
-    public string CurrentLang = string.Empty;
+    // نام هر زبان به خط خودش نمایش داده می‌شود (الگوی رایج انتخاب‌گر زبان)
+    public static readonly IReadOnlyList<SupportedLanguage> Supported =
+    [
+        new("en-US", "English", "EN", false),
+        new("de-DE", "Deutsch", "DE", false),
+        new("fa-IR", "فارسی", "FA", true)
+    ];
 
-    public static readonly IDictionary<string, string> SupportedLanguages = new Dictionary<string, string>()
+    public SupportedLanguage Current { get; private set; } = Supported[0];
+
+    public bool IsRtl => Current.IsRtl;
+
+    /// <summary>بعد از بارگذاری رشته‌های زبان جدید رخ می‌دهد.</summary>
+    public event Action? Changed;
+
+    public async Task InitializeAsync()
     {
-        { "English", "en-US" }, { "German", "de-DE" }, { "Persian", "fa-IR" }
-    };
+        var culture = await browser.GetStoredLanguageAsync();
 
-    private static readonly HashSet<string> SupportedLanguageNames = ["en-US", "de-DE", "fa-IR"];
-    private readonly JavaScriptInterop _javaScriptInterop;
-    private readonly ILocalStorageService _localStorage;
-    private readonly JsonStringLocalizer _jsonStringLocalizer;
-
-    public LanguageService(
-        JavaScriptInterop javaScriptInterop,
-        ILocalStorageService localStorage,
-        JsonStringLocalizer jsonStringLocalizer)
-    {
-        ArgumentNullException.ThrowIfNull(javaScriptInterop);
-        ArgumentNullException.ThrowIfNull(localStorage);
-        ArgumentNullException.ThrowIfNull(jsonStringLocalizer);
-
-        _javaScriptInterop = javaScriptInterop;
-        _localStorage = localStorage;
-        _jsonStringLocalizer = jsonStringLocalizer;
-    }
-
-    public async Task InitLanguageAsync()
-    {
-        var language = await _localStorage.GetItemAsStringAsync("language") ?? string.Empty;
-
-        if (string.IsNullOrEmpty(language))
+        if (Find(culture) is null)
         {
-            var languages = await _javaScriptInterop.GetBrowserLanguagesAsync();
-            language = languages.FirstOrDefault(lang => SupportedLanguageNames.Contains(lang)) ?? "en-US";
+            var browserLanguages = await browser.GetBrowserLanguagesAsync();
+            culture = browserLanguages
+                .Select(lang => Find(lang) ?? Supported.FirstOrDefault(s => s.Culture.StartsWith(lang.Split('-')[0] + "-", StringComparison.OrdinalIgnoreCase)))
+                .FirstOrDefault(s => s is not null)?.Culture;
         }
 
-        if (!SupportedLanguageNames.Contains(language))
-        {
-            language = "en-US";
-        }
-
-        await SetLanguageAsync(language);
-        IsInitialized = true;
+        await ApplyAsync(Find(culture) ?? Supported[0], notify: false);
     }
 
-    public static string GetLanguageDirection() => CultureInfo.CurrentUICulture.Name == "fa-IR" ? "rtl" : "ltr";
-
-    public async Task SetLanguageAsync(string lang)
+    public async Task SetLanguageAsync(string culture)
     {
-        var currentLang = lang;
-        if (!SupportedLanguageNames.Contains(currentLang))
+        var language = Find(culture) ?? Supported[0];
+        if (language == Current && localizer.IsLoaded)
         {
-            currentLang = "en-US";
+            return;
         }
 
-        await _localStorage.SetItemAsStringAsync("language", currentLang);
-
-        var culture = new CultureInfo(currentLang);
-        CultureInfo.DefaultThreadCurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
-
-        _jsonStringLocalizer.ClearResourceData();
-        await _jsonStringLocalizer.LoadResourceData();
-
-        CurrentLang = currentLang;
-
-        await _javaScriptInterop.SetBodyLanguageAsync();
-
-        NotifyStateChanged();
+        await ApplyAsync(language, notify: true);
     }
 
-    private void NotifyStateChanged() => OnChange?.Invoke();
+    private async Task ApplyAsync(SupportedLanguage language, bool notify)
+    {
+        var cultureInfo = CultureInfo.GetCultureInfo(language.Culture);
+        CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
+        CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
+        CultureInfo.CurrentCulture = cultureInfo;
+        CultureInfo.CurrentUICulture = cultureInfo;
+
+        await localizer.LoadAsync(language.Culture);
+        await browser.ApplyLanguageAsync(language.Culture);
+        Current = language;
+
+        if (notify)
+        {
+            Changed?.Invoke();
+        }
+    }
+
+    private static SupportedLanguage? Find(string? culture) =>
+        Supported.FirstOrDefault(s => string.Equals(s.Culture, culture, StringComparison.OrdinalIgnoreCase));
 }

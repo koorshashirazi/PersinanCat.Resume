@@ -1,0 +1,44 @@
+@* Hero: معرفی در یک نگاه — چه کسی، چه نقشی، و راه تماس *@
+@inject LanguageService Language
+
+<section id="home" class="hero" aria-labelledby="intro-title">
+    <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+            <span class="kicker eyebrow">@L["Role"]</span>
+            <p class="hello" data-testid="hello_text">@L["Hello"]</p>
+            <h1 id="intro-title" data-testid="intro-title">@L["AuthorName"]</h1>
+            <p class="lead">@L["HeroSummary"]</p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#contact" data-testid="get-in-touch-button">
+                    @L["GetInTouch"] <Icon Name="arrow-right" Size="16" />
+                </a>
+                <a class="btn" href="#experience">
+                    @L["ExploreExperience"] <Icon Name="arrow-down" Size="16" />
+                </a>
+            </div>
+
+            <ul class="hero-meta">
+                <li><span class="pulse" aria-hidden="true"></span>@L["Availability"]</li>
+                <li><Icon Name="map-pin" Size="15" />@L["AddressValue"]</li>
+                <li><Icon Name="mail" Size="15" /><a href="mailto:@Profile.Email" dir="ltr">@Profile.Email</a></li>
+            </ul>
+        </div>
+
+        <aside class="profile-card reveal" aria-label="@L["ProfileSummary"]">
+            <img class="avatar" src="@Profile.Avatar" width="400" height="500" alt="@L["AvatarAltText"]" fetchpriority="high" />
+            <h2>@L["AuthorName"]</h2>
+            <p class="role">@L["Role"]</p>
+            <dl>
+                <div><dt>@L["Location"]</dt><dd>@L["AddressValue"]</dd></div>
+                <div><dt>@L["FocusLabel"]</dt><dd>@L["FocusValue"]</dd></div>
+                <div><dt>@L["Status"]</dt><dd class="available"><span class="pulse" aria-hidden="true"></span>@L["AvailabilityShort"]</dd></div>
+            </dl>
+            <SocialLinks Links="Profile.Social" />
+        </aside>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Profile Profile { get; set; } = default!;
+}

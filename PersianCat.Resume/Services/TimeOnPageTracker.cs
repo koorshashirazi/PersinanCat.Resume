@@ -1,40 +1,31 @@
 namespace PersianCat.Resume.Services;
 
-public sealed class TimeOnPageTracker
+/// <summary>زمان ماندن در صفحه را به‌صورت رویداد engagement ثبت می‌کند.</summary>
+public sealed class TimeOnPageTracker(IAnalyticsService analytics, TimeProvider timeProvider)
 {
-    private readonly IGoogleAnalyticsService _analyticsService;
-    private DateTime _pageEnterTime;
+    private DateTimeOffset _enteredAt;
     private string? _currentPage;
 
-    public TimeOnPageTracker(IGoogleAnalyticsService analyticsService)
-    {
-        _analyticsService = analyticsService ?? throw new ArgumentNullException(nameof(analyticsService));
-    }
-
-    public async Task StartTracking(string pageName)
+    public async Task StartTrackingAsync(string pageName)
     {
         if (!string.IsNullOrEmpty(_currentPage))
         {
-            await EndTracking().ConfigureAwait(false);
+            await EndTrackingAsync();
         }
 
         _currentPage = pageName;
-        _pageEnterTime = DateTime.Now;
+        _enteredAt = timeProvider.GetUtcNow();
     }
 
-    public async Task EndTracking()
+    public async Task EndTrackingAsync()
     {
         if (string.IsNullOrEmpty(_currentPage))
+        {
             return;
+        }
 
-        var timeSpent = (int)(DateTime.Now - _pageEnterTime).TotalSeconds;
-
-        await _analyticsService.TrackEvent(
-            "engagement",
-            "time_on_page",
-            _currentPage,
-            timeSpent).ConfigureAwait(false);
-
+        var seconds = (int)(timeProvider.GetUtcNow() - _enteredAt).TotalSeconds;
+        await analytics.TrackEventAsync("engagement", "time_on_page", _currentPage, seconds);
         _currentPage = null;
     }
 }

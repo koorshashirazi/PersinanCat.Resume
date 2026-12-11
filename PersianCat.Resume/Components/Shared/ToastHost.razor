@@ -1,0 +1,79 @@
+@* محل نمایش Toastها. aria-live باعث می‌شود صفحه‌خوان پیام‌ها را اعلام کند. *@
+@inject ToastService Toasts
+@implements IDisposable
+
+<div class="toast-region" role="region" aria-label="@L["Notifications"]">
+    <div aria-live="polite" aria-atomic="false" class="toast-stack">
+        @foreach (var toast in Toasts.Toasts)
+        {
+            <div @key="toast.Id" class="toast toast-@toast.Type.ToString().ToLowerInvariant()"
+                 role="@(toast.Type == ToastType.Error ? "alert" : "status")"
+                 style="--duration: @(toast.Duration.TotalMilliseconds.ToString(CultureInfo.InvariantCulture))ms">
+                <Icon Name="@IconFor(toast.Type)" Class="toast-icon" />
+                <div class="toast-body">
+                    <strong>@TitleFor(toast.Type)</strong>
+                    <p data-testid="toast-message">@toast.Message</p>
+                </div>
+                <button type="button" class="toast-close" aria-label="@L["Dismiss"]" @onclick="() => Toasts.Dismiss(toast.Id)">
+                    <Icon Name="x" Size="16" />
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private readonly Dictionary<Guid, CancellationTokenSource> _timers = [];
+
+    protected override void OnInitialized() => Toasts.Changed += OnChanged;
+
+    private void OnChanged()
+    {
+        foreach (var toast in Toasts.Toasts.Where(t => !_timers.ContainsKey(t.Id)))
+        {
+            var cts = new CancellationTokenSource();
+            _timers[toast.Id] = cts;
+            _ = AutoDismissAsync(toast, cts.Token);
+        }
+
+        // تایمر Toastهای حذف‌شده لغو می‌شود
+        foreach (var id in _timers.Keys.Except(Toasts.Toasts.Select(t => t.Id)).ToList())
+        {
+            _timers[id].Cancel();
+            _timers.Remove(id);
+        }
+
+        InvokeAsync(StateHasChanged);
+    }
+
+    private async Task AutoDismissAsync(ToastMessage toast, CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(toast.Duration, token);
+            await InvokeAsync(() => Toasts.Dismiss(toast.Id));
+        }
+        catch (TaskCanceledException)
+        {
+        }
+    }
+
+    private static string IconFor(ToastType type) => type switch
+    {
+        ToastType.Success => "check-circle",
+        ToastType.Error => "alert",
+        ToastType.Warning => "warning",
+        _ => "info"
+    };
+
+    private string TitleFor(ToastType type) => L[type.ToString()];
+
+    public void Dispose()
+    {
+        Toasts.Changed -= OnChanged;
+        foreach (var cts in _timers.Values)
+        {
+            cts.Cancel();
+        }
+    }
+}

@@ -1,0 +1,38 @@
+.skills-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 56px;
+}
+
+.intro { color: var(--text-2); font-size: 16px; line-height: 1.9; }
+
+.note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 18px;
+    color: var(--soft);
+    font-size: 13px;
+}
+
+.skill-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 32px;
+}
+
+.chips-title {
+    margin: 34px 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+:global(html[lang="fa-IR"]) .chips-title { letter-spacing: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+@media (max-width: 900px) { .skills-layout { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 520px) { .skill-list { grid-template-columns: 1fr; } }

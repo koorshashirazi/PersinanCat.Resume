@@ -1,0 +1,21 @@
+@* سرتیتر مشترک بخش‌ها: Kicker کوچک، عنوان h2 و توضیح اختیاری *@
+<div class="section-head reveal">
+    <div>
+        @if (!string.IsNullOrEmpty(Kicker))
+        {
+            <span class="kicker">@Kicker</span>
+        }
+        <h2 id="@HeadingId" class="section-title">@Title</h2>
+    </div>
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="section-desc">@Description</p>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Kicker { get; set; }
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public string? HeadingId { get; set; }
+}

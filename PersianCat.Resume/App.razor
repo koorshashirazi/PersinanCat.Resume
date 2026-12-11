@@ -1,12 +1,15 @@
-﻿<Router AppAssembly="@typeof(App).Assembly">
+<Router AppAssembly="@typeof(App).Assembly">
     <Found Context="routeData">
         <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
-        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
     </Found>
     <NotFound>
-        <PageTitle>Not found</PageTitle>
+        <PageTitle>@L["NotFoundTitle"]</PageTitle>
         <LayoutView Layout="@typeof(MainLayout)">
-            <p role="alert">Sorry, there's nothing at this address.</p>
+            <section class="section wrap not-found" role="alert">
+                <h1>@L["NotFoundTitle"]</h1>
+                <p class="muted">@L["NotFoundText"]</p>
+                <a class="btn btn-primary" href="">@L["BackHome"]</a>
+            </section>
         </LayoutView>
     </NotFound>
 </Router>

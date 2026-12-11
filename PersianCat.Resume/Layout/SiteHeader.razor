@@ -1,0 +1,103 @@
+@* نوار ناوبری چسبان با blur، Scroll-spy، منوی موبایل، تغییر زبان و تم *@
+@inject BrowserInterop Browser
+@inject IAnalyticsService Analytics
+@inject ResumeDataService Data
+@implements IAsyncDisposable
+
+<header class="site-header" data-testid="site-header">
+    <div class="wrap nav">
+        <a class="brand" href="#home" @onclick="CloseMenu">
+            <img src="images/logo.webp" width="40" height="40" alt="" />
+            <span>
+                @L["AuthorName"]
+                <small>@L["Role"]</small>
+            </span>
+        </a>
+
+        <nav id="primary-nav" class="nav-links @(_menuOpen ? "open" : null)" aria-label="@L["MainNavigation"]">
+            @foreach (var item in Items)
+            {
+                <a href="#@item.Id" data-testid="nav-link-@item.Id"
+                   class="@(_active == item.Id ? "active" : null)"
+                   aria-current="@(_active == item.Id ? "location" : null)"
+                   @onclick="() => OnNavigate(item.Id)">@L[item.LabelKey]</a>
+            }
+        </nav>
+
+        <div class="nav-actions">
+            <LanguageSwitcher />
+            <ThemeToggle />
+            <a class="btn btn-primary nav-cta" href="#contact" @onclick="@(() => OnNavigate("contact"))">@L["GetInTouch"]</a>
+            <button type="button" class="icon-btn menu-toggle navbar-toggler" aria-controls="primary-nav"
+                    aria-expanded="@(_menuOpen ? "true" : "false")"
+                    aria-label="@(_menuOpen ? L["CloseMenu"] : L["OpenMenu"])" @onclick="ToggleMenu">
+                <Icon Name="@(_menuOpen ? "x" : "menu")" />
+            </button>
+        </div>
+    </div>
+</header>
+
+@code {
+    private sealed record NavItem(string Id, string LabelKey);
+
+    private static readonly NavItem[] Items =
+    [
+        new("about", "About"),
+        new("specializations", "Specializations"),
+        new("skills", "Skills"),
+        new("experience", "Experience"),
+        new("roadmap", "Roadmap"),
+        new("contact", "Contact")
+    ];
+
+    private DotNetObjectReference<SiteHeader>? _ref;
+    private bool _menuOpen;
+    private string? _active;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        // داده‌ی صفحه قبلا بارگذاری شده؛ اطمینان از اینکه بخش‌ها در DOM هستند
+        await Data.GetAsync();
+        _ref = DotNetObjectReference.Create(this);
+        await Browser.InitScrollSpyAsync(_ref, Items.Select(i => i.Id).Prepend("home"));
+    }
+
+    [JSInvokable]
+    public void OnActiveSectionChanged(string id)
+    {
+        var active = id == "home" ? null : id;
+        if (active != _active)
+        {
+            _active = active;
+            StateHasChanged();
+        }
+    }
+
+    private void ToggleMenu() => _menuOpen = !_menuOpen;
+
+    private void CloseMenu() => _menuOpen = false;
+
+    private Task OnNavigate(string id)
+    {
+        _menuOpen = false;
+        return Analytics.TrackEventAsync("navigation", "click", id);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await Browser.DisposeScrollSpyAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+
+        _ref?.Dispose();
+    }
+}

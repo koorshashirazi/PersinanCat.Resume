@@ -1,0 +1,15 @@
+@* برچسب اولویت Roadmap. رنگ همراه با متن است تا فقط به رنگ وابسته نباشد. *@
+<span class="priority priority-@Priority.ToString().ToLowerInvariant()">
+    <span class="dot" aria-hidden="true"></span>@Text
+</span>
+
+@code {
+    [Parameter, EditorRequired] public Priority Priority { get; set; }
+
+    private string Text => Priority switch
+    {
+        Priority.Must => L["MustHave"],
+        Priority.Good => L["GoodToHave"],
+        _ => L["Optional"]
+    };
+}

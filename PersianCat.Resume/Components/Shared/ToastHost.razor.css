@@ -1,0 +1,77 @@
+.toast-region {
+    position: fixed;
+    z-index: 60;
+    inset-inline-end: 18px;
+    bottom: 18px;
+    width: min(380px, calc(100% - 36px));
+    pointer-events: none;
+}
+
+.toast-stack { display: grid; gap: 10px; }
+
+.toast {
+    --tone: var(--info);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 14px 16px;
+    border: 1px solid var(--line-strong);
+    border-inline-start: 3px solid var(--tone);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    pointer-events: auto;
+    animation: toast-in .28s var(--ease) both;
+}
+
+.toast-success { --tone: var(--success); }
+.toast-error { --tone: var(--danger); }
+.toast-warning { --tone: var(--warning); }
+
+/* نوار زمان باقی‌مانده */
+.toast::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--tone);
+    transform-origin: left;
+    animation: toast-time var(--duration) linear forwards;
+    opacity: .6;
+}
+
+:global([dir="rtl"]) .toast::after { transform-origin: right; }
+
+::deep .toast-icon { color: var(--tone); margin-top: 2px; }
+
+.toast-body { flex: 1; min-width: 0; }
+.toast-body strong { display: block; font-size: 13px; }
+.toast-body p { margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+.toast-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.toast-close:hover { color: var(--text); background: var(--surface-2); }
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes toast-time {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}

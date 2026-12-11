@@ -1,0 +1,18 @@
+@inject IAnalyticsService Analytics
+
+<ul class="social" aria-label="@L["SocialProfiles"]">
+    @foreach (var link in Links)
+    {
+        <li>
+            <a class="icon-btn" href="@link.Url" target="_blank" rel="noopener noreferrer" title="@link.Label"
+               @onclick='() => Analytics.TrackEventAsync("social", "click", link.Label)'>
+                <Icon Name="@link.Icon" />
+                <span class="sr-only">@link.Label</span>
+            </a>
+        </li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<SocialLink> Links { get; set; } = [];
+}

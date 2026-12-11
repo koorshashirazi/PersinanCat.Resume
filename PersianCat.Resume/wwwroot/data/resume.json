@@ -1,0 +1,562 @@
+{
+  "profile": {
+    "birthDate": "1987-02-06",
+    "email": "koorshashirazi@hotmail.com",
+    "avatar": "images/avatar.webp",
+    "logo": "images/logo.webp",
+    "social": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/koorshashirazi",
+        "icon": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/koorsha-shirazi/",
+        "icon": "linkedin"
+      },
+      {
+        "label": "Xing",
+        "url": "https://www.xing.com/profile/Javad_Bagheri01657",
+        "icon": "xing"
+      },
+      {
+        "label": "Nuget",
+        "url": "https://www.nuget.org/packages?q=Kharazmi",
+        "icon": "package"
+      }
+    ]
+  },
+  "specializations": [
+    {
+      "icon": "code",
+      "title": "DotNetDevelopment",
+      "description": "DotNetDevelopmentTitle"
+    },
+    {
+      "icon": "database",
+      "title": "Database",
+      "description": "DatabaseTitle"
+    },
+    {
+      "icon": "shield",
+      "title": "SecurityAuthentication",
+      "description": "SecurityAuthenticationTitle"
+    },
+    {
+      "icon": "cloud",
+      "title": "CloudAzure",
+      "description": "CloudAzureTitle"
+    },
+    {
+      "icon": "refresh",
+      "title": "DevOps",
+      "description": "DevOpsTitle"
+    },
+    {
+      "icon": "network",
+      "title": "Microservices",
+      "description": "MicroservicesTitle"
+    },
+    {
+      "icon": "layers",
+      "title": "SoftwareArchitecture",
+      "description": "SoftwareArchitectureTitle"
+    },
+    {
+      "icon": "check",
+      "title": "TestingQuality",
+      "description": "TestingQualityTitle"
+    }
+  ],
+  "skills": {
+    "bars": [
+      {
+        "label": "BackendNet",
+        "value": 90
+      },
+      {
+        "label": "Frontend",
+        "value": 80
+      },
+      {
+        "label": "Database",
+        "value": 70
+      },
+      {
+        "label": "Testing",
+        "value": 70
+      },
+      {
+        "label": "Microservices",
+        "value": 70
+      },
+      {
+        "label": "CloudAzure",
+        "value": 60
+      },
+      {
+        "label": "DevOps",
+        "value": 60
+      },
+      {
+        "label": "SoftwareArchitecture",
+        "value": 60
+      }
+    ],
+    "technologies": [
+      "C#",
+      "ASP.NET Core",
+      "Blazor",
+      "Angular",
+      "TypeScript",
+      "Entity Framework Core",
+      "SQL Server",
+      "MongoDB",
+      "Redis",
+      "Docker",
+      "Kubernetes",
+      "RabbitMQ",
+      "Azure DevOps",
+      "OpenTelemetry"
+    ]
+  },
+  "experience": [
+    {
+      "kind": "Work",
+      "label": "ExpWorkLabel",
+      "title": "ExpWorkTitle",
+      "subtitle": "ExpWorkSubtitle",
+      "company": "",
+      "period": "",
+      "points": [
+        "ExpWorkPoint1",
+        "ExpWorkPoint2",
+        "ExpWorkPoint3",
+        "ExpWorkPoint4"
+      ],
+      "technologies": [
+        "C#",
+        "ASP.NET Core",
+        "Angular",
+        "SQL Server",
+        "Azure DevOps"
+      ]
+    },
+    {
+      "kind": "Education",
+      "label": "ExpEduLabel",
+      "title": "ExpEduTitle",
+      "subtitle": "ExpEduSubtitle",
+      "company": "",
+      "period": "",
+      "points": [
+        "ExpEduPoint1",
+        "ExpEduPoint2"
+      ],
+      "technologies": []
+    }
+  ],
+  "roadmap": {
+    "tracks": [
+      {
+        "title": "RoadmapTrack1Title",
+        "description": "RoadmapTrack1Description",
+        "domains": [
+          {
+            "title": "Frontend",
+            "priority": "Must",
+            "items": [
+              {
+                "title": "HtmlCssSass",
+                "details": "ResponsiveDesign",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "JavaScript",
+                "details": "JavaScriptDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "BuildTools",
+                "details": "BuildToolsDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "AngularDevelopment",
+                "details": "AngularDevelopmentDetails",
+                "priority": "Good",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "TypeScript",
+                "details": "TypeScriptDetails",
+                "priority": "Good",
+                "level": "IntermediateLevel"
+              }
+            ]
+          },
+          {
+            "title": "AspNetCore",
+            "priority": "Must",
+            "items": [
+              {
+                "title": "MvcWebApi",
+                "details": "MvcWebApiDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "MiddlewarePipeline",
+                "details": "MiddlewarePipelineDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "DependencyInjection",
+                "details": "DependencyInjectionDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "ConfigurationSecurity",
+                "details": "ConfigurationSecurityDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "RazorPages",
+                "details": "RazorPagesDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "SignalR",
+                "details": "SignalRDetails",
+                "priority": "Good",
+                "level": "FoundationLevel"
+              }
+            ]
+          },
+          {
+            "title": "ApiDevelopment",
+            "priority": "Must",
+            "items": [
+              {
+                "title": "RestApis",
+                "details": "RestApisDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "GraphQL",
+                "details": "GraphQLDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "gRPC",
+                "details": "gRPCDetails",
+                "priority": "Optional",
+                "level": "AdvancedLevel"
+              }
+            ]
+          },
+          {
+            "title": "DesignPatterns",
+            "priority": "Must",
+            "items": [
+              {
+                "title": "SolidPrinciples",
+                "details": "SolidPrinciplesDetails",
+                "priority": "Must",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "ArchitecturalPatterns",
+                "details": "ArchitecturalPatternsDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "EnterprisePatterns",
+                "details": "EnterprisePatternsDetails",
+                "priority": "Optional",
+                "level": "AdvancedLevel"
+              }
+            ]
+          },
+          {
+            "title": "DataAccessLayer",
+            "priority": "Must",
+            "items": [
+              {
+                "title": "EntityFrameworkCore",
+                "details": "EntityFrameworkCoreDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "AdvancedEfCore",
+                "details": "AdvancedEfCoreDetails",
+                "priority": "Must",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "SqlServer",
+                "details": "SqlServerDetails",
+                "priority": "Must",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "MongoDb",
+                "details": "MongoDbDetails",
+                "priority": "Good",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "Redis",
+                "details": "RedisDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "Dapper",
+                "details": "DapperDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              }
+            ]
+          },
+          {
+            "title": "SecurityAuthentication",
+            "priority": "Must",
+            "items": [
+              {
+                "title": "TokenBasedAuthentication",
+                "details": "TokenBasedAuthenticationDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "OAuth2OpenIdConnect",
+                "details": "OAuth2OpenIdConnectDetails",
+                "priority": "Must",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "AuthorizationRbac",
+                "details": "AuthorizationRbacDetails",
+                "priority": "Must",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "IdentityManagement",
+                "details": "IdentityManagementDetails",
+                "priority": "Good",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "SecurityBestPractices",
+                "details": "SecurityBestPracticesDetails",
+                "priority": "Must",
+                "level": "FoundationLevel"
+              },
+              {
+                "title": "ApiSecurity",
+                "details": "ApiSecurityDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "Cryptography",
+                "details": "CryptographyDetails",
+                "priority": "Optional"
+              },
+              {
+                "title": "SecurityMonitoring",
+                "details": "SecurityMonitoringDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "RoadmapTrack2Title",
+        "description": "RoadmapTrack2Description",
+        "domains": [
+          {
+            "title": "CloudAzure",
+            "priority": "Good",
+            "items": [
+              {
+                "title": "AzureServices",
+                "details": "AzureServicesDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "AzureStorage",
+                "details": "AzureStorageDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "AzureCosmosDb",
+                "details": "AzureCosmosDbDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "KeyVaultSecurity",
+                "details": "KeyVaultSecurityDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "MonitoringLogging",
+                "details": "MonitoringLoggingDetails",
+                "priority": "Optional",
+                "level": "ExpertLevel"
+              }
+            ]
+          },
+          {
+            "title": "DevOpsDeployment",
+            "priority": "Good",
+            "items": [
+              {
+                "title": "CiCd",
+                "details": "CiCdDetails",
+                "priority": "Good",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "Containerization",
+                "details": "ContainerizationDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "CloudPlatforms",
+                "details": "CloudPlatformsDetails",
+                "priority": "Optional",
+                "level": "ExpertLevel"
+              }
+            ]
+          },
+          {
+            "title": "MicroservicesArchitecture",
+            "priority": "Good",
+            "items": [
+              {
+                "title": "MessageBrokers",
+                "details": "MessageBrokersDetails",
+                "priority": "Good"
+              },
+              {
+                "title": "ApiGateway",
+                "details": "ApiGatewayDetails",
+                "priority": "Good"
+              },
+              {
+                "title": "ServiceDiscovery",
+                "details": "ServiceDiscoveryDetails",
+                "priority": "Good"
+              },
+              {
+                "title": "Containerization",
+                "details": "ContainerizationMicroservicesDetails",
+                "priority": "Good"
+              },
+              {
+                "title": "DistributedTracing",
+                "details": "DistributedTracingDetails",
+                "priority": "Good"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "RoadmapTrack3Title",
+        "description": "RoadmapTrack3Description",
+        "domains": [
+          {
+            "title": "TestingQuality",
+            "priority": "Must",
+            "items": [
+              {
+                "title": "UnitTesting",
+                "details": "UnitTestingDetails",
+                "priority": "Must"
+              },
+              {
+                "title": "IntegrationTesting",
+                "details": "IntegrationTestingDetails",
+                "priority": "Must"
+              },
+              {
+                "title": "TestAutomation",
+                "details": "TestAutomationDetails",
+                "priority": "Good"
+              },
+              {
+                "title": "PerformanceTesting",
+                "details": "PerformanceTestingDetails",
+                "priority": "Optional"
+              }
+            ]
+          },
+          {
+            "title": "PerformanceOptimization",
+            "priority": "Good",
+            "items": [
+              {
+                "title": "CachingStrategies",
+                "details": "CachingStrategiesDetails",
+                "priority": "Good",
+                "level": "IntermediateLevel"
+              },
+              {
+                "title": "MemoryManagement",
+                "details": "MemoryManagementDetails",
+                "priority": "Good",
+                "level": "AdvancedLevel"
+              },
+              {
+                "title": "AdvancedPerformance",
+                "details": "AdvancedPerformanceDetails",
+                "priority": "Optional",
+                "level": "ExpertLevel"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "title": "Next3Months",
+        "details": "Next3MonthsDetails"
+      },
+      {
+        "title": "Next6Months",
+        "details": "Next6MonthsDetails"
+      },
+      {
+        "title": "Next9Months",
+        "details": "Next9MonthsDetails"
+      },
+      {
+        "title": "Next12Months",
+        "details": "Next12MonthsDetails"
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+@* Contact: اطلاعات تماس + فرم با اعتبارسنجی سمت کلاینت. ارسال با mailto انجام می‌شود (بدون سرور). *@
+@inject ToastService Toasts
+@inject IAnalyticsService Analytics
+@inject BrowserInterop Browser
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="wrap contact-wrap">
+        <div class="contact-copy reveal">
+            <span class="kicker">@L["ContactKicker"]</span>
+            <h2 id="contact-title">@L["LetsTalk"]</h2>
+            <p>@L["ContactInfo"]</p>
+
+            <ul class="details">
+                <li>
+                    <span class="tile-icon"><Icon Name="mail" /></span>
+                    <a href="mailto:@Profile.Email" dir="ltr">@Profile.Email</a>
+                </li>
+                <li>
+                    <span class="tile-icon"><Icon Name="map-pin" /></span>
+                    @L["AddressValue"]
+                </li>
+            </ul>
+            <p class="looking">@L["LookingForward"]</p>
+        </div>
+
+        <div class="contact-form card reveal">
+            <EditForm Model="_model" OnValidSubmit="SubmitAsync" OnInvalidSubmit="OnInvalid" FormName="contact">
+                <LocalizedDataAnnotationsValidator />
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="contact-name">@L["Name"]</label>
+                        <InputText id="contact-name" @bind-Value="_model.Name" autocomplete="name" data-testid="contact-name" />
+                        <ValidationMessage For="() => _model.Name" />
+                    </div>
+                    <div class="field">
+                        <label for="contact-email">@L["Email"]</label>
+                        <InputText id="contact-email" type="email" dir="ltr" @bind-Value="_model.Email" autocomplete="email" data-testid="contact-email" />
+                        <ValidationMessage For="() => _model.Email" />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="contact-subject">@L["Subject"]</label>
+                    <InputText id="contact-subject" @bind-Value="_model.Subject" data-testid="contact-subject" />
+                    <ValidationMessage For="() => _model.Subject" />
+                </div>
+
+                <div class="field">
+                    <label for="contact-message">@L["Message"]</label>
+                    <InputTextArea id="contact-message" rows="5" @bind-Value="_model.Message" data-testid="contact-message" />
+                    <ValidationMessage For="() => _model.Message" />
+                </div>
+
+                <button type="submit" class="btn btn-primary" data-testid="contact-submit-button">
+                    @L["Send"] <Icon Name="send" Size="16" />
+                </button>
+                <p class="form-note">@L["FormNote"]</p>
+            </EditForm>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Profile Profile { get; set; } = default!;
+
+    private ContactFormModel _model = new();
+
+    protected override void OnInitialized()
+    {
+        _model.Subject = L["DefaultSubject"];
+    }
+
+    private async Task SubmitAsync()
+    {
+        try
+        {
+            var body = $"{_model.Message}\n\n— {_model.Name} <{_model.Email}>";
+            var mailto = $"mailto:{Profile.Email}?subject={Uri.EscapeDataString(_model.Subject)}&body={Uri.EscapeDataString(body)}";
+
+            await Analytics.TrackEventAsync("form", "submit", "contact_form");
+            await Browser.OpenUrlAsync(mailto);
+
+            Toasts.ShowSuccess(L["MailClientOpened"]);
+            _model = new ContactFormModel { Subject = L["DefaultSubject"] };
+        }
+        catch (Exception)
+        {
+            Toasts.ShowError(L["MessageSentError"]);
+        }
+    }
+
+    private void OnInvalid() => Toasts.ShowError(L["MessageSendingEmpty"]);
+}

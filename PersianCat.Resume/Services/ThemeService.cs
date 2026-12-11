@@ -1,68 +1,34 @@
+namespace PersianCat.Resume.Services;
 
-namespace PersianCat.Resume.Services
+public enum Theme
 {
-    public class ThemeService
+    Dark,
+    Light
+}
+
+/// <summary>
+/// تم تاریک/روشن. تشخیص اولیه (localStorage یا prefers-color-scheme) قبل از بالا آمدن Blazor
+/// در اسکریپت inline صفحه انجام شده است تا Flash رخ ندهد؛ این سرویس فقط وضعیت را می‌خواند و تغییر می‌دهد.
+/// </summary>
+public sealed class ThemeService(BrowserInterop browser)
+{
+    public Theme Current { get; private set; } = Theme.Dark;
+
+    public event Action? Changed;
+
+    public async Task InitializeAsync()
     {
-
-        private readonly JavaScriptInterop _javaScriptInterop;
-
-        public ThemeService(JavaScriptInterop javaScriptInterop)
-        {
-            ArgumentNullException.ThrowIfNull(javaScriptInterop);
-            _javaScriptInterop = javaScriptInterop;
-        }
-
-        public Theme CurrentTheme { get; private set; } = Theme.Light;
-
-        public event Action<Theme>? OnChangedTheme;
-
-        public async Task InitializeThemeAsync()
-        {
-            await _javaScriptInterop.InitializeThemeAsync();
-            CurrentTheme = await GetCurrentThemeAsync();
-            OnChangedTheme?.Invoke(CurrentTheme);
-        }
-
-        public async Task ToggleThemeAsync()
-        {
-            await _javaScriptInterop.ToggleThemeAsync();
-            CurrentTheme = await GetCurrentThemeAsync();
-            OnChangedTheme?.Invoke(CurrentTheme);
-        }
-
-        public async Task SetThemeAsync(Theme theme)
-        {
-            var themeString = MapThemeToString(theme);
-            await _javaScriptInterop.SetThemeAsync(themeString);
-            CurrentTheme = await GetCurrentThemeAsync();
-            OnChangedTheme?.Invoke(CurrentTheme);
-        }
-
-        private async Task<Theme> GetCurrentThemeAsync()
-        {
-            var themeString = await _javaScriptInterop.GetThemeAsync();
-            if (Enum.TryParse<Theme>(themeString, true, out var theme))
-            {
-                return theme;
-            }
-            return Theme.System; // Default to System if parsing fails
-        }
-
-        private static string MapThemeToString(Theme theme)
-        {
-            return theme switch
-            {
-                Theme.Light => "light",
-                Theme.Dark => "dark",
-                _ => "system"
-            };
-        }
+        Current = Parse(await browser.GetThemeAsync());
     }
 
-    public enum Theme
+    public Task ToggleAsync() => SetAsync(Current == Theme.Dark ? Theme.Light : Theme.Dark);
+
+    public async Task SetAsync(Theme theme)
     {
-        Light,
-        Dark,
-        System
+        Current = Parse(await browser.SetThemeAsync(theme == Theme.Light ? "light" : "dark"));
+        Changed?.Invoke();
     }
+
+    private static Theme Parse(string? value) =>
+        string.Equals(value, "light", StringComparison.OrdinalIgnoreCase) ? Theme.Light : Theme.Dark;
 }

@@ -1,0 +1,57 @@
+@* About: متن دوستونه برای خوانایی + کارت شعار/آمار + تحصیلات *@
+<section id="about" class="section" aria-labelledby="about-title">
+    <div class="wrap">
+        <SectionHeader HeadingId="about-title" Kicker="@L["AboutKicker"]" Title="@L["About"]" Description="@L["AboutTitle"]" />
+
+        <div class="about-grid">
+            <aside class="about-note reveal">
+                <div class="motto">@L["AboutMotto"]</div>
+                <p>@L["AboutMottoText"]</p>
+                <ul class="stats">
+                    @foreach (var stat in Stats)
+                    {
+                        <li>
+                            <strong>@CultureFormat.Number(stat.Value)</strong>
+                            <span>@L[stat.Label]</span>
+                        </li>
+                    }
+                </ul>
+                <dl class="facts">
+                    <div><dt>@L["Age"]</dt><dd>@CultureFormat.Number(Age)</dd></div>
+                    <div><dt>@L["Email"]</dt><dd dir="ltr">@Profile.Email</dd></div>
+                    <div><dt>@L["Address"]</dt><dd>@L["AddressValue"]</dd></div>
+                </dl>
+            </aside>
+
+            <div class="about-copy reveal">
+                <h3 class="greeting" data-testid="greeting_testid">@L["Greeting"]</h3>
+                <p>@L["AboutMeText1"]</p>
+                <p>@L["AboutMeText2"]</p>
+                <p>@L["AboutMeText3"]</p>
+
+                <div class="education">
+                    <span class="tile-icon edu-icon"><Icon Name="graduation" /></span>
+                    <div>
+                        <strong>@L["EducationDegree"]</strong>
+                        <span>@L["EducationSchool"]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Profile Profile { get; set; } = default!;
+    [Parameter] public IReadOnlyList<Stat> Stats { get; set; } = [];
+
+    private int Age
+    {
+        get
+        {
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var age = today.Year - Profile.BirthDate.Year;
+            return Profile.BirthDate > today.AddYears(-age) ? age - 1 : age;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+.priority {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.dot { width: 9px; height: 9px; border-radius: 50%; }
+.priority-must .dot { background: var(--must); }
+.priority-good .dot { background: var(--good); }
+.priority-optional .dot { background: var(--optional); }

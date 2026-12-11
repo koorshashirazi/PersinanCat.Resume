@@ -1,0 +1,24 @@
+@* ثبت page_view برای هر تغییر مسیر؛ مقداردهی GA بعد از اولین رندر تا هیچ‌وقت رندر را Block نکند *@
+@inject NavigationManager Navigation
+@inject IAnalyticsService Analytics
+@implements IDisposable
+
+@code {
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Analytics.InitializeAsync();
+        }
+    }
+
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        var path = new Uri(e.Location).AbsolutePath;
+        await Analytics.TrackPageViewAsync(path, L["PageTitle"]);
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

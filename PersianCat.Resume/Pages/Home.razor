@@ -1,39 +1,38 @@
-﻿@page "/"
-
-@inject IStringLocalizer<Home> L
-
+@page "/"
+@inject ResumeDataService Data
+@inject TimeOnPageTracker TimeTracker
 @implements IAsyncDisposable
 
-@inject TimeOnPageTracker TimeTracker
-
-
-
 <PageTitle>@L["PageTitle"]</PageTitle>
+<HeadContent>
+    <meta name="description" content="@L["Description"]" />
+</HeadContent>
 
-
-<div id="content">
-    <Header></Header>
-    <About></About>
-    <Specializations></Specializations>
-    <Skills></Skills>
-    <Experience></Experience>
-    <Roadmap></Roadmap>
-    <Contact></Contact>
-    <Footer></Footer>
-</div>
+@if (_data is null)
+{
+    <div class="wrap load-error" role="alert">
+        <p>@L["DataLoadError"]</p>
+    </div>
+}
+else
+{
+    <Hero Profile="_data.Profile" />
+    <About Profile="_data.Profile" Stats="_data.Stats" />
+    <Specializations Items="_data.Specializations" />
+    <Skills Model="_data.Skills" />
+    <Experience Items="_data.Experience" />
+    <Roadmap Model="_data.Roadmap" />
+    <Contact Profile="_data.Profile" />
+}
 
 @code {
+    private ResumeData? _data;
 
     protected override async Task OnInitializedAsync()
     {
-        await base.OnInitializedAsync();
-        await TimeTracker.StartTracking(L["PageTitle"]).ConfigureAwait(false);
+        _data = await Data.GetAsync();
+        await TimeTracker.StartTrackingAsync("home");
     }
 
-
-    public async ValueTask DisposeAsync()
-    {
-        await TimeTracker.EndTracking();
-    }
-
+    public async ValueTask DisposeAsync() => await TimeTracker.EndTrackingAsync();
 }

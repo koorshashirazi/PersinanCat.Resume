@@ -1,0 +1,21 @@
+@* نوار پیشرفت دسترسی‌پذیر برای یک مهارت *@
+<div class="skill">
+    <div class="skill-top">
+        <span id="@_labelId">@Label</span>
+        <span class="skill-value">@FormattedValue</span>
+    </div>
+    <div class="track" role="progressbar" aria-labelledby="@_labelId"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Value" aria-valuetext="@FormattedValue">
+        <i style="--value: @(Value.ToString(CultureInfo.InvariantCulture))%"></i>
+    </div>
+</div>
+
+@code {
+    private readonly string _labelId = $"skill-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter] public int Value { get; set; }
+
+    // درصد با ارقام و علامت مخصوص فرهنگ فعلی (مثلا ۹۰٪ در فارسی)
+    private string FormattedValue => CultureFormat.Percent(Value);
+}

@@ -1,0 +1,36 @@
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+.skill-value { color: var(--accent); font-weight: 700; }
+
+.track {
+    height: 6px;
+    border-radius: 9px;
+    background: var(--track);
+    overflow: hidden;
+}
+
+.track i {
+    display: block;
+    height: 100%;
+    width: var(--value);
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--accent-fill), var(--accent-2));
+    transform-origin: left center;
+    animation: grow 1.1s var(--ease) both;
+}
+
+:global([dir="rtl"]) .track i {
+    background: linear-gradient(270deg, var(--accent-fill), var(--accent-2));
+    transform-origin: right center;
+}
+
+@keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}

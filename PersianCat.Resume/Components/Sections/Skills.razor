@@ -1,0 +1,35 @@
+@* Skills: درصد فقط برای حوزه‌های کلان (SkillBar) و جزئیات به‌صورت Chip تا عدد کاذب ساخته نشود *@
+<section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="wrap">
+        <SectionHeader HeadingId="skills-title" Kicker="@L["SkillsKicker"]" Title="@L["Skills"]" Description="@L["SkillsTagline"]" />
+
+        <div class="skills-layout">
+            <div class="reveal">
+                <p class="intro">@L["SkillsDescription"]</p>
+                <p class="note"><Icon Name="info" Size="15" />@L["SkillsNote"]</p>
+            </div>
+
+            <div class="reveal">
+                <h3 class="sr-only">@L["CoreSkills"]</h3>
+                <div class="skill-list">
+                    @foreach (var skill in Model.Bars)
+                    {
+                        <SkillBar Label="@L[skill.Label]" Value="skill.Value" />
+                    }
+                </div>
+
+                <h3 class="chips-title">@L["Technologies"]</h3>
+                <ul class="chips" aria-label="@L["Technologies"]">
+                    @foreach (var tech in Model.Technologies)
+                    {
+                        <li class="chip" dir="ltr">@tech</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SkillSet Model { get; set; } = default!;
+}

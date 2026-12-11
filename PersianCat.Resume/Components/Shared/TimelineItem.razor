@@ -1,0 +1,14 @@
+<li class="timeline-item reveal">
+    <span class="marker" aria-hidden="true">
+        @if (!string.IsNullOrEmpty(Icon))
+        {
+            <Icon Name="@Icon" Size="12" />
+        }
+    </span>
+    @ChildContent
+</li>
+
+@code {
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

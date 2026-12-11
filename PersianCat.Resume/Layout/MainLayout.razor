@@ -1,79 +1,22 @@
-﻿@inherits LayoutComponentBase
-@inject JavaScriptInterop JsInterop
-@inject ToastService ToastService
-@inject LanguageService LanguageService
-@inject JavaScriptInterop JavaScriptInterop
-@inject NavigationManager NavigationManager
+@inherits LayoutComponentBase
+@inject LanguageService Language
 @implements IDisposable
 
-
-<div>
-    <HeaderNav></HeaderNav>
-
-    <div class="page-content">
-
+@* با تغییر زبان، کل درخت با کلید جدید دوباره ساخته می‌شود تا همه‌ی متن‌ها بدون Reload به‌روز شوند *@
+<div class="shell" @key="Language.Current.Culture">
+    <a class="skip-link" href="#main">@L["SkipToContent"]</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
         @Body
-
-        <ScrollTop></ScrollTop>
-    </div>
-
-    <Toast Message="@_toastMessage" Type="@_toastType" IsVisible="@_showToast" OnHide="HideToast" />
+    </main>
+    <SiteFooter />
 </div>
-
+<ToastHost />
 
 @code {
+    protected override void OnInitialized() => Language.Changed += OnLanguageChanged;
 
+    private void OnLanguageChanged() => InvokeAsync(StateHasChanged);
 
-
-    private string _toastMessage = string.Empty;
-    private ToastType _toastType = ToastType.Info;
-    private bool _showToast;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-
-        if (firstRender)
-        {
-            await base.OnAfterRenderAsync(firstRender);
-
-            await JavaScriptInterop.InitializeUiAsync();
-        }
-    }
-
-    protected override void OnInitialized()
-    {
-        ToastService.OnToastShow += ShowToast;
-        ToastService.OnToastHide += HideToast;
-        LanguageService.OnChange += ChangeLanguage;
-    }
-
-    private void ChangeLanguage()
-    {
-        NavigationManager.Refresh();
-    }
-
-    private Task ShowToast(ToastMessage message)
-    {
-        _toastMessage = message.Message;
-        _toastType = message.Type;
-        _showToast = true;
-        StateHasChanged();
-
-        return Task.CompletedTask;
-
-    }
-
-    private Task HideToast()
-    {
-        _showToast = false;
-        StateHasChanged();
-        return Task.CompletedTask;
-    }
-
-    public void Dispose()
-    {
-        ToastService.OnToastShow -= ShowToast;
-        ToastService.OnToastHide -= HideToast;
-        LanguageService.OnChange -= ChangeLanguage;
-    }
+    public void Dispose() => Language.Changed -= OnLanguageChanged;
 }

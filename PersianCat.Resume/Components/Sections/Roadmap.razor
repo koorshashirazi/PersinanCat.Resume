@@ -1,0 +1,98 @@
+@*
+    Roadmap: ساختار «شاخه‌ای» مسیر یادگیری — ریشه ← Track ← حوزه ← مهارت.
+    رنگ هر گره اولویت آن است (Must/Good/Optional) و همیشه همراه متن می‌آید.
+    در موبایل خط‌های اتصال حذف و همه‌چیز به لیست عمودی تبدیل می‌شود.
+*@
+<section id="roadmap" class="section" aria-labelledby="roadmap-title">
+    <div class="wrap">
+        <SectionHeader HeadingId="roadmap-title" Kicker="@L["RoadmapKicker"]" Title="@L["MyRoadmap"]"
+                       Description="@L["RoadmapDescription"]" />
+
+        <div class="legend reveal" role="list" aria-label="@L["PriorityLegend"]">
+            @foreach (var priority in Enum.GetValues<Priority>())
+            {
+                <span role="listitem"><PriorityBadge Priority="priority" /></span>
+            }
+        </div>
+
+        <div class="root reveal">
+            <span class="root-tag">@L["RoadmapStart"]</span>
+            <strong>@L["RoadmapRootTitle"]</strong>
+            <span>@L["RoadmapRootSubtitle"]</span>
+        </div>
+
+        <ol class="tracks">
+            @foreach (var (track, t) in Model.Tracks.Select((x, i) => (x, i)))
+            {
+                <li class="track track-@(t + 1)">
+                    <header class="track-head reveal">
+                        <span class="track-number">@L["Track"] @CultureFormat.Digits((t + 1).ToString("00", CultureInfo.InvariantCulture))</span>
+                        <h3>@L[track.Title]</h3>
+                        <p>@L[track.Description]</p>
+                    </header>
+
+                    <ol class="domains">
+                        @foreach (var domain in track.Domains)
+                        {
+                            <li class="domain @Css(domain.Priority) reveal">
+                                <div class="domain-head">
+                                    <h4>@L[domain.Title]</h4>
+                                    <span class="sr-only">@PriorityText(domain.Priority)</span>
+                                    <span class="domain-priority" aria-hidden="true">@PriorityText(domain.Priority)</span>
+                                </div>
+                                <ul class="items">
+                                    @foreach (var item in domain.Items)
+                                    {
+                                        <li class="item @Css(item.Priority)">
+                                            <div class="item-head">
+                                                <strong>@L[item.Title]</strong>
+                                                @if (!string.IsNullOrEmpty(item.Level))
+                                                {
+                                                    <span class="level">@L[item.Level]</span>
+                                                }
+                                            </div>
+                                            <p>@L[item.Details]</p>
+                                            @if (item.Priority != domain.Priority)
+                                            {
+                                                <span class="sr-only">@PriorityText(item.Priority)</span>
+                                            }
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    </ol>
+                </li>
+            }
+        </ol>
+
+        <div class="plan reveal">
+            <div class="plan-head">
+                <span class="kicker">@L["NextSteps"]</span>
+                <h3>@L["ProposedTimeline"]</h3>
+            </div>
+            <ol class="plan-grid">
+                @foreach (var milestone in Model.Timeline)
+                {
+                    <li class="plan-card">
+                        <span>@L[milestone.Title]</span>
+                        <p>@L[milestone.Details]</p>
+                    </li>
+                }
+            </ol>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Models.Roadmap Model { get; set; } = default!;
+
+    private static string Css(Priority priority) => priority.ToString().ToLowerInvariant();
+
+    private string PriorityText(Priority priority) => priority switch
+    {
+        Priority.Must => L["MustHave"],
+        Priority.Good => L["GoodToHave"],
+        _ => L["Optional"]
+    };
+}

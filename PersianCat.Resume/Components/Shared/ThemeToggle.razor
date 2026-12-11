@@ -1,0 +1,15 @@
+@inject ThemeService Theme
+@implements IDisposable
+
+<button type="button" class="icon-btn" data-testid="theme-toggle-button" @onclick="Theme.ToggleAsync"
+        aria-label="@Label" title="@Label">
+    <Icon Name="@(Theme.Current == Services.Theme.Dark ? "sun" : "moon")" />
+</button>
+
+@code {
+    private string Label => Theme.Current == Services.Theme.Dark ? L["SwitchToLight"] : L["SwitchToDark"];
+
+    protected override void OnInitialized() => Theme.Changed += StateHasChanged;
+
+    public void Dispose() => Theme.Changed -= StateHasChanged;
+}

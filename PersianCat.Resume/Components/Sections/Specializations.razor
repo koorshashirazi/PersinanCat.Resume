@@ -1,0 +1,22 @@
+@* Specializations: آیتم‌های هم‌وزن و موازی، پس Grid کارتی (۴/۲/۱ ستون) *@
+<section id="specializations" class="section" aria-labelledby="spec-title">
+    <div class="wrap">
+        <SectionHeader HeadingId="spec-title" Kicker="@L["SpecializationsKicker"]" Title="@L["Specializations"]"
+                       Description="@L["SpecializationsDescription"]" />
+
+        <ul class="spec-grid">
+            @foreach (var (item, index) in Items.Select((x, i) => (x, i)))
+            {
+                <li class="spec-card reveal" style="transition-delay: @(index % 4 * 60)ms">
+                    <span class="tile-icon"><Icon Name="@item.Icon" /></span>
+                    <h3>@L[item.Title]</h3>
+                    <p>@L[item.Description]</p>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<Specialization> Items { get; set; } = [];
+}

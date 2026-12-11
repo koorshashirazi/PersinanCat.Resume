@@ -1,0 +1,56 @@
+@* انتخاب زبان: یک Disclosure ساده و دسترسی‌پذیر (Escape برای بستن) *@
+@inject LanguageService Language
+
+<div class="lang" @onkeydown="OnKeyDown">
+    <button type="button" class="icon-btn lang-button" data-testid="language-dropdown"
+            aria-haspopup="true" aria-expanded="@(_open ? "true" : "false")" aria-controls="lang-menu"
+            aria-label="@L["ChangeLanguage"]" title="@L["ChangeLanguage"]" @onclick="Toggle">
+        <Icon Name="globe" Size="16" />
+        <span>@Language.Current.ShortName</span>
+    </button>
+
+    @if (_open)
+    {
+        @* لایه‌ی شفاف برای بستن با کلیک بیرون از منو *@
+        <div class="lang-backdrop" @onclick="() => _open = false"></div>
+        <ul id="lang-menu" class="lang-menu">
+            @foreach (var language in LanguageService.Supported)
+            {
+                var isCurrent = language == Language.Current;
+                <li>
+                    <button type="button" lang="@language.Culture" dir="@(language.IsRtl ? "rtl" : "ltr")"
+                            class="lang-option" aria-current="@(isCurrent ? "true" : null)"
+                            data-testid="@($"lang-{language.Culture}")"
+                            @onclick="() => SelectAsync(language.Culture)">
+                        <span class="lang-code">@language.ShortName</span>
+                        @language.NativeName
+                        @if (isCurrent)
+                        {
+                            <Icon Name="check" Size="14" Class="lang-check" />
+                        }
+                    </button>
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    private bool _open;
+
+    private void Toggle() => _open = !_open;
+
+    private async Task SelectAsync(string culture)
+    {
+        _open = false;
+        await Language.SetLanguageAsync(culture);
+    }
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            _open = false;
+        }
+    }
+}
